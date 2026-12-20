@@ -231,9 +231,22 @@ export function TavoRing2D({
   showSubPills = false,
 }: TavoRing2DProps) {
   const [hovered, setHovered] = useState<number | null>(activePetal);
+  const [waves, setWaves] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [popping, setPopping] = useState(false);
   const ring = RING_PRESETS[preset];
   const currentIdx = interactive ? hovered : activePetal;
   const activeItem = currentIdx !== null ? ring.petals[currentIdx] : null;
+  const uid = React.useId().replace(/:/g, "");
+
+  const triggerWave = (x: number, y: number) => {
+    const id = Date.now() + Math.random();
+    setWaves((prev) => [...prev.slice(-2), { id, x, y }]);
+    setPopping(true);
+    window.setTimeout(() => setPopping(false), 380);
+    window.setTimeout(() => {
+      setWaves((prev) => prev.filter((w) => w.id !== id));
+    }, 620);
+  };
 
   return (
     <div className="relative inline-flex flex-col items-center select-none">
@@ -241,27 +254,52 @@ export function TavoRing2D({
       {showSubPills && activeItem?.subs && (
         <div className="mb-3 flex items-center gap-1.5">
           {activeItem.subs.map((s, i) => (
-            <span
+            <button
               key={s}
-              className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-all ${
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                triggerWave(size / 2, size * 0.16);
+              }}
+              className={`cursor-pointer rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-all active:scale-95 ${
                 i === 0
                   ? "border-[#111214] bg-[#D7FF66] text-[#111214]"
-                  : "border-[#D8DBD4] bg-white text-[#111214]"
+                  : "border-[#D8DBD4] bg-white text-[#111214] hover:bg-[#D7FF66]"
               }`}
             >
               {s}
-            </span>
+            </button>
           ))}
         </div>
       )}
 
-      <div className="relative" style={{ width: size, height: size }}>
+      <div
+        className={`relative ${popping ? "web-ring-pop-pulse" : ""}`}
+        style={{ width: size, height: size }}
+      >
         <svg
           viewBox="0 0 300 300"
           width={size}
           height={size}
           className="overflow-visible drop-shadow-[0_14px_30px_rgba(17,18,20,0.10)]"
         >
+          <defs>
+            <clipPath id={`ring-clip-${uid}`} clipPathUnits="objectBoundingBox">
+              <path
+                d={SHELL_DONUT_PATH}
+                clipRule="evenodd"
+                transform="scale(0.0033333333)"
+              />
+            </clipPath>
+            <linearGradient id={`ring-prism-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#D7FF66" />
+              <stop offset="28%" stopColor="#38BDF8" />
+              <stop offset="56%" stopColor="#A855F7" />
+              <stop offset="82%" stopColor="#FB7185" />
+              <stop offset="100%" stopColor="#D7FF66" />
+            </linearGradient>
+          </defs>
+
           {/* Hollow outer shell ring (#D8DBD4 exact light mode) */}
           <path d={SHELL_DONUT_PATH} fill="#D8DBD4" fillRule="evenodd" />
 
@@ -286,7 +324,11 @@ export function TavoRing2D({
                 onMouseLeave={() => {
                   if (interactive) setHovered(activePetal);
                 }}
-                onClick={() => onSelectPetal?.(i)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  triggerWave((ix / 300) * size, (iy / 300) * size);
+                  onSelectPetal?.(i);
+                }}
                 className={interactive ? "cursor-pointer" : undefined}
               >
                 <path
@@ -305,7 +347,64 @@ export function TavoRing2D({
               </g>
             );
           })}
+
+          {/* Prismatic rim flash on click */}
+          {waves.map((w) => (
+            <g key={`rim-${w.id}`} className="pointer-events-none">
+              <circle
+                cx={CX}
+                cy={CY}
+                r={SHELL_R - 1.5}
+                fill="none"
+                stroke={`url(#ring-prism-${uid})`}
+                className="web-ring-rim-prism"
+              />
+              <circle
+                cx={CX}
+                cy={CY}
+                r={HOLE_R + 1}
+                fill="none"
+                stroke={`url(#ring-prism-${uid})`}
+                className="web-ring-rim-prism"
+              />
+            </g>
+          ))}
         </svg>
+
+        {/* Clipped Liquid Iridescent Gradient Shockwave sweeping across the ring */}
+        {waves.length > 0 && (
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ clipPath: `url(#ring-clip-${uid})` }}
+          >
+            {waves.map((w) => (
+              <div key={w.id} className="absolute inset-0">
+                <div
+                  className="web-ring-wave-prism absolute rounded-full"
+                  style={{
+                    left: w.x,
+                    top: w.y,
+                    width: size * 0.85,
+                    height: size * 0.85,
+                    background:
+                      "radial-gradient(circle, transparent 28%, rgba(215,255,102,0.85) 44%, rgba(56,189,248,0.85) 56%, rgba(168,85,247,0.88) 68%, rgba(251,113,133,0.82) 78%, transparent 90%)",
+                  }}
+                />
+                <div
+                  className="web-ring-wave-specular absolute rounded-full"
+                  style={{
+                    left: w.x,
+                    top: w.y,
+                    width: size * 0.78,
+                    height: size * 0.78,
+                    background:
+                      "radial-gradient(circle, transparent 42%, rgba(255,255,255,0.88) 54%, rgba(215,255,102,0.65) 62%, transparent 74%)",
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Hollow center floating white capsule pill (Exact screenshot reference!) */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

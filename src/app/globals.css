@@ -183,3 +183,79 @@ body {
 .anim-dl-bar {
   animation: dl-bar 4.2s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
 }
+
+
+/* === Magic Animated Chromatic Distortion Wave (Muse DistortionWavesKit style) === */
+@keyframes web-ring-wave-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08);
+    opacity: 0.96;
+    filter: blur(4px) saturate(1.45);
+  }
+  45% {
+    opacity: 0.9;
+    filter: blur(8px) saturate(1.65);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+    filter: blur(18px) saturate(1.2);
+  }
+}
+
+@keyframes web-ring-wave-core {
+  0% {
+    transform: translate(-50%, -50%) scale(0.12);
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes web-ring-rim-flash {
+  0% {
+    opacity: 0;
+    stroke-width: 2px;
+  }
+  28% {
+    opacity: 0.95;
+    stroke-width: 5.5px;
+  }
+  100% {
+    opacity: 0;
+    stroke-width: 1.5px;
+  }
+}
+
+@keyframes web-ring-click-pop {
+  0% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.web-ring-wave-prism {
+  animation: web-ring-wave-expand 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.web-ring-wave-specular {
+  animation: web-ring-wave-core 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.web-ring-rim-prism {
+  animation: web-ring-rim-flash 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.web-ring-pop-pulse {
+  animation: web-ring-click-pop 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
