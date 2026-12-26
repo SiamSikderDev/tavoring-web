@@ -7,6 +7,8 @@ import { Download, Command, ShieldCheck } from "lucide-react";
 import { PhysicsIconPit } from "./PhysicsIconPit";
 import {
   GITHUB_APP_REPO,
+  MAC_ARM64_INSTALLER_URL,
+  MAC_X64_INSTALLER_URL,
   RELEASES_LATEST_URL,
   WINDOWS_INSTALLER_URL,
 } from "@/lib/downloads";
@@ -197,9 +199,10 @@ export default function PricingAndFinale() {
                 <br />
                 for Windows
               </h3>
-              <p className="mt-2 max-w-[300px] text-[13px] leading-[1.6] text-white/85">
-                Native Tauri desktop binary. Includes offline ISNet ONNX cutouts,
-                FFmpeg, and instant Alt + Right-Click 4K capture.
+              <p className="mt-2 max-w-[320px] text-[13px] leading-[1.6] text-white/85">
+                Native Tauri desktop binary. Includes the Dynamic Notch (Music
+                Player &amp; File Search), offline ISNet ONNX cutouts, FFmpeg,
+                and instant Alt + Right-Click 4K capture.
               </p>
               <a
                 href={WINDOWS_INSTALLER_URL}
@@ -221,22 +224,36 @@ export default function PricingAndFinale() {
                 <Command className="h-4 w-4" />
               </span>
               <h3 className="mt-4 text-[32px] font-semibold leading-[1.08] tracking-[-0.03em]">
-                Archive of
+                Download
                 <br />
-                all 7 rings
+                for macOS
               </h3>
-              <p className="mt-2 max-w-[300px] text-[13px] leading-[1.6] text-[#71717A]">
-                Universal Apple Silicon build &amp; interactive shortcut guide.
-                Every tool runs 100% locally on your machine.
+              <p className="mt-2 max-w-[320px] text-[13px] leading-[1.6] text-[#71717A]">
+                Native macOS builds for Apple Silicon (M1–M4) &amp; Intel Macs.
+                Runs 100% locally with the Dynamic Notch and all 7 radial rings.
               </p>
-              <a
-                href={RELEASES_LATEST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex h-[40px] items-center rounded-full bg-[#111113] px-6 text-[13px] font-semibold text-white transition-transform hover:scale-105"
-              >
-                All Releases &amp; GitHub
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={MAC_ARM64_INSTALLER_URL}
+                  className="inline-flex h-[40px] items-center rounded-full bg-[#111113] px-5 text-[13px] font-semibold text-white transition-transform hover:scale-105"
+                >
+                  Apple Silicon (.dmg)
+                </a>
+                <a
+                  href={MAC_X64_INSTALLER_URL}
+                  className="inline-flex h-[40px] items-center rounded-full border border-[#E4E4E7] bg-white px-5 text-[13px] font-semibold text-[#111113] transition-colors hover:border-[#111113]"
+                >
+                  Intel Mac (.dmg)
+                </a>
+                <a
+                  href={RELEASES_LATEST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[40px] items-center px-2 text-[12px] font-medium text-[#71717A] underline underline-offset-4 hover:text-[#111113]"
+                >
+                  All releases
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -15,7 +15,10 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { TavoRing2D, RingPresetKey } from "./TavoRing2D";
-import { WINDOWS_INSTALLER_URL } from "@/lib/downloads";
+import {
+  MAC_ARM64_INSTALLER_URL,
+  WINDOWS_INSTALLER_URL,
+} from "@/lib/downloads";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -377,12 +380,18 @@ export default function RingDeckHero() {
             ({activeCard.tag}).
           </p>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href={WINDOWS_INSTALLER_URL}
               className="flex h-[38px] items-center rounded-full bg-[#111113] px-5 text-[12px] font-semibold text-white transition-transform hover:scale-[1.04]"
             >
-              Download Free (.exe)
+              Windows (.exe)
+            </a>
+            <a
+              href={MAC_ARM64_INSTALLER_URL}
+              className="flex h-[38px] items-center rounded-full border border-[#111113] bg-white px-5 text-[12px] font-semibold text-[#111113] transition-transform hover:scale-[1.04]"
+            >
+              macOS (.dmg)
             </a>
             <a
               href="#rings-cascade"
